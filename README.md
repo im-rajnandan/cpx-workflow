@@ -129,7 +129,8 @@ cpx doctor --probe                      # actual compiler/template/sanitizer che
 1 = test/stress failure, 2 = configuration/import/build/data error (including CE),
 130 = interrupted. For full failure output, open the printed `results` directory;
 plain failure previews are capped at 4000 characters. Interactive cards show
-short previews; the browser allows scrolling through up to 12000 characters per
+ordinary test cases in full, with a 200-row/12000-character limit per field for
+very large data; the browser allows scrolling through up to 12000 characters per
 field, and **e** opens full files. `show` prints a specific saved test without
 recompiling. Redirected judging output remains plain text. Compiler diagnostics
 appear directly in the task.

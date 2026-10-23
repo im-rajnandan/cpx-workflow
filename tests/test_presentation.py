@@ -42,6 +42,20 @@ class PresentationTests(unittest.TestCase):
         self.assertIn("(empty)", content)
         self.assertIn("NOT RUN", content)
 
+    def test_run_cards_show_every_line_of_ordinary_cases(self):
+        test = {"id": "sample-1", "input": "".join(f"input-{i}\n" for i in range(12)),
+                "output": "".join(f"expected-{i}\n" for i in range(12))}
+        actual = "".join(f"actual-{i}\n" for i in range(12))
+        report = {"verdict": "WA", "seconds": 0.01, "reason": ""}
+        for width in (44, 100):
+            stream = io.StringIO()
+            Cards(stream=stream, width=width, color=False).test(test, report, actual, "")
+            output = stream.getvalue()
+            for i in range(12):
+                for label in ("input", "expected", "actual"):
+                    self.assertIn(f"{label}-{i}", output)
+            self.assertNotIn("more in test browser", output)
+
     def test_large_output_has_bounded_preview_and_plain_mode(self):
         test = {"id": "sample-1", "input": "a\n" * 10000, "output": "b" * 1000000}
         report = {"verdict": "OLE", "seconds": 0.1, "reason": "Output limit exceeded"}
@@ -50,7 +64,7 @@ class PresentationTests(unittest.TestCase):
         view.start("Demo", 1, "release"); view.compilation(0.1, [])
         view.test(test, report, "c" * 1000000, ""); view.finish(0, 1)
         output = stream.getvalue()
-        self.assertLess(len(output), 6000)
+        self.assertLess(len(output), 40000)
         self.assertNotIn("\x1b", output)
         self.assertIn("0/1 samples passed", output)
         self.assertIn("more in test browser", output)

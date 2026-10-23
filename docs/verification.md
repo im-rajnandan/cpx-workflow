@@ -1,5 +1,16 @@
 # Verification record
 
+## Run-card line visibility
+
+Removed the five-line run-card preview limit after it hid two lines of the
+2242D sample input. Ordinary cases now appear in full in the result cards;
+very large fields retain a 200-row/12000-character display bound. Judging and
+stored input/output are unchanged. The nine presentation/browser checks passed
+in 2.271 seconds, including a regression covering all 12 input/expected/actual
+lines in both stacked and side-by-side layouts, plus bounded huge output.
+The installed renderer was also checked against the real current 2242D sample:
+all seven input lines appeared without a preview marker.
+
 ## Problem-title filenames and highlighting
 
 The updated suite passed **52 tests in 23.388 seconds**; see

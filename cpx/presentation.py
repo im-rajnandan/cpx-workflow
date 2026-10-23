@@ -55,7 +55,7 @@ def safe(value: str, limit: int = 12000) -> str:
 def text_lines(value: str, width: int, maximum: int | None = None) -> list[str]:
     lines = wrap(safe(value.rstrip("\n")) if value else "(empty)", width)
     if maximum is not None and len(lines) > maximum:
-        return lines[:maximum] + ["… more in test browser"]
+        return lines[:maximum] + ["… large field; more in test browser"]
     return lines
 
 
@@ -64,6 +64,9 @@ def card(test: dict, report: dict | None, actual: str | None, stderr: str, width
     """Return (tone, text) rows whose visible widths never exceed the viewport."""
     width = max(12, min(width, 120))
     inside = width - 4
+    # Ordinary samples should be readable directly after running. Only very
+    # large fields need a cap to avoid flooding the terminal scrollback.
+    maximum = 200 if preview else None
     verdict = report["verdict"] if report else "NOT RUN"
     tone = "good" if verdict == "AC" else "muted" if report is None else "bad"
     timing = f" · {report['seconds'] * 1000:.1f} ms" if report else ""
@@ -76,7 +79,7 @@ def card(test: dict, report: dict | None, actual: str | None, stderr: str, width
 
     def section(label: str, value: str, color="text"):
         line(label, "accent")
-        for text in text_lines(value, inside, 5 if preview else None):
+        for text in text_lines(value, inside, maximum):
             line(text, color)
 
     section("INPUT", test["input"])
@@ -85,8 +88,8 @@ def card(test: dict, report: dict | None, actual: str | None, stderr: str, width
         left = (inside - 3) // 2
         right = inside - left - 3
         line(fit("EXPECTED", left) + " │ " + fit("ACTUAL", right), "accent")
-        expected_lines = text_lines(test["output"], left, 5 if preview else None)
-        actual_lines = text_lines(actual if actual is not None else "Not run yet", right, 5 if preview else None)
+        expected_lines = text_lines(test["output"], left, maximum)
+        actual_lines = text_lines(actual if actual is not None else "Not run yet", right, maximum)
         for i in range(max(len(expected_lines), len(actual_lines))):
             a = expected_lines[i] if i < len(expected_lines) else ""
             b = actual_lines[i] if i < len(actual_lines) else ""
