@@ -17,6 +17,13 @@ This Mac is already configured, including Arc's Companion custom port. The
 receiver was started in Zed during verification and is ready for imports.
 Zed's trust prompt for `comp_code` was approved for this directory only.
 
+New imports use the readable problem title, for example **D. Two Digit
+Strings.cpp**, with spaces and Unicode retained. Unsafe filename characters are
+removed. If that filename already exists, a short URL-derived suffix keeps both
+solutions separate. Reimport matches the problem URL and preserves its filename,
+code, custom tests, and history. The two recent ID-named imports were migrated
+with backups; earlier titled solutions were retained.
+
 ## Install on Apple Silicon macOS
 
 Prerequisites: Zed with its CLI on PATH, Homebrew `g++-15`, Python 3.9+, and
@@ -48,6 +55,13 @@ The Nerd Font was discovered from Sublime: **JetBrainsMono Nerd Font Mono**.
 The MIT-licensed official Catppuccin theme is bundled for offline installation.
 AI is disabled globally with Zed's supported `disable_ai` setting. C++ keeps
 clangd diagnostics, completion, navigation, bracket colors, and semantic tokens.
+Tree-sitter syntax and clangd semantics are combined: functions are blue, types
+yellow, namespaces lavender, parameters rose, fields teal, constants peach, and
+macros bold pink. Local variables stay neutral so the code remains readable.
+Keywords have a little extra weight; built-in types remain upright. The palette
+is defined in `configuration/cpp-highlighting.json` and applied by setup through
+Zed's supported theme overrides and semantic token rules. These semantic rules
+are global; semantic tokens are enabled specifically for C++ by this setup.
 Vim and automatic C++ formatting are off. The project panel and terminal start
 closed; tabs and toolbar controls are kept compact.
 
@@ -93,20 +107,20 @@ no package dependencies, background watcher, or automatic compilation.
 cpx listen                              # Companion receiver, loopback only
 cpx import problem.json                 # import a saved Companion payload
 cpx test 'cf/my solution.cpp'            # compile and judge; sample success only
-cpx test cf/1133D.cpp --case 2
-cpx test cf/1133D.cpp --last-failed
-cpx test cf/1133D.cpp --profile debug --timeout 3
-cpx test cf/1133D.cpp --checker exact
-cpx test cf/1133D.cpp --checker float --abs-tol 1e-6 --rel-tol 1e-6
-cpx build cf/1133D.cpp
-cpx run cf/1133D.cpp --input input.txt
-cpx add-test cf/1133D.cpp --input input.txt --expected answer.txt
-cpx edit-test cf/1133D.cpp                # opens the latest custom pair
-cpx browse cf/1133D.cpp                   # interactive case browser
-cpx show cf/1133D.cpp --id sample-2       # id from the report
-cpx show cf/1133D.cpp --copy-input
-cpx open cf/1133D.cpp
-cpx stress cf/1133D.cpp brute.cpp gen.cpp --iterations 1000 --seed 42
+cpx test 'cf/A. Sum.cpp' --case 2
+cpx test 'cf/A. Sum.cpp' --last-failed
+cpx test 'cf/A. Sum.cpp' --profile debug --timeout 3
+cpx test 'cf/A. Sum.cpp' --checker exact
+cpx test 'cf/A. Sum.cpp' --checker float --abs-tol 1e-6 --rel-tol 1e-6
+cpx build 'cf/A. Sum.cpp'
+cpx run 'cf/A. Sum.cpp' --input input.txt
+cpx add-test 'cf/A. Sum.cpp' --input input.txt --expected answer.txt
+cpx edit-test 'cf/A. Sum.cpp'                # opens the latest custom pair
+cpx browse 'cf/A. Sum.cpp'                   # interactive case browser
+cpx show 'cf/A. Sum.cpp' --id sample-2       # id from the report
+cpx show 'cf/A. Sum.cpp' --copy-input
+cpx open 'cf/A. Sum.cpp'
+cpx stress 'cf/A. Sum.cpp' brute.cpp gen.cpp --iterations 1000 --seed 42
 cpx clean                               # completed cpx binaries only
 cpx doctor --probe                      # actual compiler/template/sanitizer checks
 ```
@@ -124,7 +138,7 @@ appear directly in the task.
 
 ```text
 ~/Development/comp_code/
-  cf/                     # existing files retained; new CF files use 1133D.cpp
+  cf/                     # existing files retained; new files use problem titles
     .cp/<source-hash>/
       problem.json        # current metadata + samples
       history/*.json     # immutable metadata/sample revisions
@@ -133,7 +147,7 @@ appear directly in the task.
       view/*              # full case files exported by the browser's e key
       last.json           # summary and last-failure selection
       stress/*            # saved counterexamples and reproducibility details
-  problems/               # other judges: safe title + URL hash
+  problems/               # other judges: readable problem titles
   templates/default.cpp
   executables/cpx/        # collision-resistant, atomically replaced binaries
   .cpx/                   # workspace locks

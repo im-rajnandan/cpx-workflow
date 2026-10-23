@@ -1,0 +1,270 @@
+{
+  "clangd": {
+    "name": "clangd",
+    "version": "Apple clangd version 21.0.0 (clang-2100.1.1.101) mac+xpc arm64-apple-darwin25.6.0"
+  },
+  "token_count": 32,
+  "types": {
+    "macro": 2,
+    "namespace": 4,
+    "enum": 1,
+    "enumMember": 1,
+    "class": 2,
+    "property": 2,
+    "method": 2,
+    "parameter": 4,
+    "operator": 2,
+    "bracket": 2,
+    "typeParameter": 3,
+    "function": 3,
+    "variable": 4
+  },
+  "tokens": [
+    {
+      "text": "SCALE",
+      "type": "macro",
+      "modifiers": [
+        "declaration",
+        "globalScope"
+      ]
+    },
+    {
+      "text": "demo",
+      "type": "namespace",
+      "modifiers": [
+        "declaration",
+        "globalScope"
+      ]
+    },
+    {
+      "text": "Mode",
+      "type": "enum",
+      "modifiers": [
+        "declaration",
+        "globalScope"
+      ]
+    },
+    {
+      "text": "fast",
+      "type": "enumMember",
+      "modifiers": [
+        "declaration",
+        "readonly",
+        "globalScope"
+      ]
+    },
+    {
+      "text": "Node",
+      "type": "class",
+      "modifiers": [
+        "declaration",
+        "definition",
+        "globalScope"
+      ]
+    },
+    {
+      "text": "value",
+      "type": "property",
+      "modifiers": [
+        "declaration",
+        "classScope"
+      ]
+    },
+    {
+      "text": "add",
+      "type": "method",
+      "modifiers": [
+        "declaration",
+        "definition",
+        "readonly",
+        "classScope"
+      ]
+    },
+    {
+      "text": "delta",
+      "type": "parameter",
+      "modifiers": [
+        "declaration",
+        "definition",
+        "functionScope"
+      ]
+    },
+    {
+      "text": "value",
+      "type": "property",
+      "modifiers": [
+        "classScope"
+      ]
+    },
+    {
+      "text": "+",
+      "type": "operator",
+      "modifiers": []
+    },
+    {
+      "text": "delta",
+      "type": "parameter",
+      "modifiers": [
+        "functionScope"
+      ]
+    },
+    {
+      "text": "<",
+      "type": "bracket",
+      "modifiers": []
+    },
+    {
+      "text": "T",
+      "type": "typeParameter",
+      "modifiers": [
+        "declaration",
+        "definition",
+        "functionScope"
+      ]
+    },
+    {
+      "text": ">",
+      "type": "bracket",
+      "modifiers": []
+    },
+    {
+      "text": "T",
+      "type": "typeParameter",
+      "modifiers": [
+        "functionScope"
+      ]
+    },
+    {
+      "text": "twice",
+      "type": "function",
+      "modifiers": [
+        "declaration",
+        "definition",
+        "globalScope"
+      ]
+    },
+    {
+      "text": "T",
+      "type": "typeParameter",
+      "modifiers": [
+        "functionScope"
+      ]
+    },
+    {
+      "text": "item",
+      "type": "parameter",
+      "modifiers": [
+        "declaration",
+        "definition",
+        "functionScope"
+      ]
+    },
+    {
+      "text": "item",
+      "type": "parameter",
+      "modifiers": [
+        "functionScope"
+      ]
+    },
+    {
+      "text": "*",
+      "type": "operator",
+      "modifiers": [
+        "userDefined"
+      ]
+    },
+    {
+      "text": "SCALE",
+      "type": "macro",
+      "modifiers": [
+        "globalScope"
+      ]
+    },
+    {
+      "text": "LIMIT",
+      "type": "variable",
+      "modifiers": [
+        "declaration",
+        "definition",
+        "readonly",
+        "fileScope"
+      ]
+    },
+    {
+      "text": "main",
+      "type": "function",
+      "modifiers": [
+        "declaration",
+        "definition",
+        "globalScope"
+      ]
+    },
+    {
+      "text": "demo",
+      "type": "namespace",
+      "modifiers": [
+        "globalScope"
+      ]
+    },
+    {
+      "text": "Node",
+      "type": "class",
+      "modifiers": [
+        "globalScope"
+      ]
+    },
+    {
+      "text": "node",
+      "type": "variable",
+      "modifiers": [
+        "declaration",
+        "definition",
+        "functionScope"
+      ]
+    },
+    {
+      "text": "demo",
+      "type": "namespace",
+      "modifiers": [
+        "globalScope"
+      ]
+    },
+    {
+      "text": "twice",
+      "type": "function",
+      "modifiers": [
+        "globalScope"
+      ]
+    },
+    {
+      "text": "node",
+      "type": "variable",
+      "modifiers": [
+        "functionScope"
+      ]
+    },
+    {
+      "text": "add",
+      "type": "method",
+      "modifiers": [
+        "readonly",
+        "classScope"
+      ]
+    },
+    {
+      "text": "demo",
+      "type": "namespace",
+      "modifiers": [
+        "globalScope"
+      ]
+    },
+    {
+      "text": "LIMIT",
+      "type": "variable",
+      "modifiers": [
+        "readonly",
+        "fileScope"
+      ]
+    }
+  ]
+}

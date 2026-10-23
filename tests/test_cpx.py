@@ -22,7 +22,7 @@ from cpx.checkers import compare
 from cpx.cli import main
 from cpx.common import CpxError, digest, lock, write_json, display
 from cpx.config import Config
-from cpx.importer import import_problem
+from cpx.importer import import_problem, rename_problem, safe_name
 from cpx.process import execute
 from cpx.receiver import MAX_REQUEST, make_server
 from cpx.storage import canonical_url, data_dir, load_problem, load_tests as read_tests, store_problem, validate_problem
@@ -89,7 +89,7 @@ class ImportTests(Workspace):
     def test_exact_template_and_samples(self):
         src = self.imported()
         self.assertEqual(src.read_bytes(), self.template.read_bytes())
-        self.assertEqual(src.name, "900001A.cpp")
+        self.assertEqual(src.name, "A. Sum.cpp")
         p = load_problem(src)
         self.assertEqual(p["contestId"], "900001")
         self.assertEqual(p["problemIndex"], "A")
@@ -107,7 +107,7 @@ class ImportTests(Workspace):
 
     def test_existing_unassociated_file_not_overwritten(self):
         folder = self.root / "cf"; folder.mkdir()
-        old = folder / "900001A.cpp"; old.write_text("old code")
+        old = folder / "A. Sum.cpp"; old.write_text("old code")
         src = self.imported()
         self.assertNotEqual(old, src)
         self.assertEqual(old.read_text(), "old code")
@@ -141,6 +141,45 @@ class ImportTests(Workspace):
             self.assertNotIn("..", src.name)
             paths.append(src)
         self.assertNotEqual(*paths)
+
+    def test_readable_unicode_names_and_cf_title_collision(self):
+        self.assertEqual(safe_name("D. Two Digit Strings"), "D. Two Digit Strings")
+        self.assertEqual(safe_name("B. 数字の和"), "B. 数字の和")
+        self.assertLessEqual(len(safe_name("数" * 1000).encode()), 180)
+        first = self.imported()
+        p = copy.deepcopy(PAYLOAD); p["url"] = "https://codeforces.com/contest/900002/problem/A"
+        second = import_problem(self.cfg, p, open_file=False)
+        self.assertTrue(second.name.startswith("A. Sum-"))
+        self.assertNotEqual(first, second)
+        self.assertEqual(import_problem(self.cfg, p, open_file=False), second)
+
+    def test_explicit_rename_preserves_code_custom_results_and_history(self):
+        src = self.root / "cf/900001A.cpp"; src.parent.mkdir()
+        src.write_text(SUM); store_problem(src, validate_problem(PAYLOAD))
+        self.cli("add-test", src, "--input", self.template, "--expected", self.template)
+        old = data_dir(src)
+        write_json(old / "last.json", {"source": str(src), "tests": []})
+        history = {p.name: p.read_bytes() for p in (old / "history").glob("*.json")}
+        renamed = rename_problem(self.cfg, src)
+        self.assertEqual(renamed.name, "A. Sum.cpp")
+        self.assertFalse(src.exists())
+        self.assertEqual(renamed.read_text(), SUM)
+        self.assertEqual(len(read_tests(renamed, load_problem(renamed))), 3)
+        self.assertEqual(json.loads((data_dir(renamed) / "last.json").read_text())["source"], str(renamed))
+        for name, content in history.items():
+            self.assertEqual((data_dir(renamed) / "history" / name).read_bytes(), content)
+        self.assertEqual(self.imported(), renamed)
+        self.assertEqual(rename_problem(self.cfg, renamed), renamed)
+
+    def test_rename_failure_keeps_original_and_existing_titles(self):
+        src = self.root / "cf/900001A.cpp"; src.parent.mkdir()
+        src.write_text(SUM); store_problem(src, validate_problem(PAYLOAD))
+        taken = src.with_name("A. Sum.cpp"); taken.write_text("existing solution")
+        with patch("cpx.importer.store_problem", side_effect=OSError("write failed")):
+            with self.assertRaises(OSError): rename_problem(self.cfg, src)
+        self.assertEqual(src.read_text(), SUM)
+        self.assertEqual(taken.read_text(), "existing solution")
+        self.assertEqual(len(list(src.parent.glob("*.cpp"))), 2)
 
     def test_symlink_import_dir_rejected(self):
         outside = self.root / "outside"; outside.mkdir()

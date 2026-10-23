@@ -1,5 +1,37 @@
 # Verification record
 
+## Problem-title filenames and highlighting
+
+The updated suite passed **52 tests in 23.388 seconds**; see
+[title-tests.txt](title-tests.txt). New coverage verifies readable Unicode names,
+duplicate Codeforces titles, preserved code/custom tests/results/history during
+an explicit native rename, and rollback when metadata writing fails.
+
+The existing `1133D.cpp` and `2242D.cpp` imports were migrated to problem-title
+filenames. Both base titles already existed, so URL-derived suffixes prevented
+overwriting those earlier solutions. The source SHA-256 remained
+`3c6dccde51b16a1ceaaba9818a86ee3709579605ad0e3d973ed40f06be562551`
+for both, with five tests retained for 1133D and one for 2242D. The backup and
+rename manifest are under
+`~/.config/cpx/backups/title-migration-20261023-170337/`. Original metadata/history
+also remains at the old hash for recovery. Active associations and the saved
+report source field use the new paths. Earlier solutions were not overwritten.
+
+Zed visibly loaded the new syntax/semantic palette. Its C++ language server was
+restarted through the command palette. A real LSP handshake with the installed
+Apple clangd 21 returned **32 semantic tokens** covering macros, namespaces,
+classes, fields, parameters, methods, functions, template parameters, enums, and
+readonly constants. The probe also included `bits/stdc++.h` using the existing
+GCC query driver and project compile flags, with no error diagnostics. Full
+decoded tokens are in [semantic-token-probe.json](semantic-token-probe.json).
+
+Companion was restarted as a visible Zed task with the updated importer. A live
+HTTP reimport of the current 2242D metadata returned 200 and its renamed source,
+preserving source bytes and its sample. Ctrl+Option+V in that renamed source
+opened its retained case and saved WA report in the right-side browser. No configuration/schema errors appeared
+in Zed's log during the update. Settings backup:
+`~/.config/cpx/backups/20261023-170325-018324/`.
+
 ## Right-side test UI follow-up
 
 The terminal is now docked on the right with a 440-point initial width and the

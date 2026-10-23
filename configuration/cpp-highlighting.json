@@ -1,0 +1,42 @@
+{
+  "global_lsp_settings": {
+    "semantic_token_rules": [
+      {"token_type": "macro", "foreground_color": "#f5c2e7", "font_weight": "bold", "font_style": "normal"},
+      {"token_type": "variable", "token_modifiers": ["readonly"], "foreground_color": "#fab387"},
+      {"token_type": "property", "token_modifiers": ["readonly"], "foreground_color": "#fab387"},
+      {"token_type": "parameter", "token_modifiers": ["readonly"], "foreground_color": "#fab387"},
+      {"token_type": "variable", "token_modifiers": ["globalScope"], "foreground_color": "#b4befe"},
+      {"token_type": "variable", "token_modifiers": ["fileScope"], "foreground_color": "#b4befe"},
+      {"token_type": "parameter", "foreground_color": "#f2cdcd", "font_style": "normal"},
+      {"token_type": "property", "foreground_color": "#94e2d5"},
+      {"token_type": "enumMember", "foreground_color": "#fab387"},
+      {"token_type": "typeParameter", "foreground_color": "#94e2d5", "font_style": "italic"},
+      {"token_type": "namespace", "foreground_color": "#b4befe", "font_style": "normal"},
+      {"token_type": "class", "foreground_color": "#f9e2af", "font_style": "normal"},
+      {"token_type": "struct", "foreground_color": "#f9e2af", "font_style": "normal"},
+      {"token_type": "enum", "foreground_color": "#f9e2af"},
+      {"token_type": "type", "foreground_color": "#f9e2af", "font_style": "normal"},
+      {"token_type": "function", "foreground_color": "#89b4fa"},
+      {"token_type": "method", "foreground_color": "#89b4fa"},
+      {"token_type": "variable", "foreground_color": "#cdd6f4"}
+    ]
+  },
+  "theme_overrides": {
+    "Catppuccin Mocha": {
+      "syntax": {
+        "keyword": {"color": "#cba6f7", "font_weight": 600},
+        "type.builtin": {"color": "#cba6f7", "font_style": "normal"},
+        "function": {"color": "#89b4fa"},
+        "function.macro": {"color": "#f5c2e7", "font_weight": 700},
+        "constant.macro": {"color": "#f5c2e7", "font_weight": 700},
+        "variable.parameter": {"color": "#f2cdcd"},
+        "variable.member": {"color": "#94e2d5"},
+        "property": {"color": "#94e2d5"},
+        "module": {"color": "#b4befe", "font_style": "normal"},
+        "comment": {"color": "#9399b2", "font_style": "italic"},
+        "punctuation.delimiter": {"color": "#a6adc8"},
+        "punctuation.bracket": {"color": "#a6adc8"}
+      }
+    }
+  }
+}

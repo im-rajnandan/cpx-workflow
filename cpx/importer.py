@@ -1,18 +1,72 @@
 from __future__ import annotations
 
 from pathlib import Path
+import os
 import re
+import shutil
 import subprocess
 import unicodedata
 
-from .common import CpxError, atomic_write, digest, lock
+from .common import CpxError, atomic_write, digest, lock, read_json, write_json
 from .config import Config
 from .storage import data_dir, find_existing, load_problem, load_tests, store_problem, validate_problem
 
 
 def safe_name(value: str) -> str:
     value = unicodedata.normalize("NFKC", value)
-    return re.sub(r"[^A-Za-z0-9_-]+", "_", value).strip("._-")[:70] or "problem"
+    # Keep readable problem titles, including Unicode, without path separators,
+    # shell controls, hidden files, or components that look like traversal.
+    value = "".join(c if unicodedata.category(c)[0] in "LNM" or c in " ._()-" else " " for c in value)
+    value = re.sub(r"\s+", " ", value.replace("..", " ")).strip(" ._-")
+    value = value.encode()[:180].decode(errors="ignore").rstrip(" ._-")
+    return value or "problem"
+
+
+def title_path(folder: Path, problem: dict) -> Path:
+    name = safe_name(problem["name"])
+    source = folder / (name + ".cpp")
+    if source.exists() or source.is_symlink():
+        source = folder / (name + "-" + digest(problem["url"])[:10] + ".cpp")
+    if source.exists() or source.is_symlink():
+        raise CpxError(f"Unassociated solution already exists: {source}; refusing to overwrite")
+    return source
+
+
+def rename_problem(cfg: Config, source: Path) -> Path:
+    """Explicit native-file migration; preserve all code, samples and history."""
+    if source.is_symlink() or source.parent not in {cfg.root / "cf", cfg.root / "problems"}:
+        raise CpxError("Only native solutions inside the import folders can be renamed")
+    original = data_dir(source)
+    if not (original / "problem.json").is_file():
+        raise CpxError("Import this solution before renaming it")
+    with lock(cfg.state / "import.lock"), lock(original / "operation.lock"):
+        problem = load_problem(source)
+        title = safe_name(problem["name"])
+        if source.name in {title + ".cpp", title + "-" + digest(problem["url"])[:10] + ".cpp"}:
+            return source
+        target = title_path(source.parent, problem)
+        destination = data_dir(target)
+        if destination.exists():
+            raise CpxError(f"Test history already exists for {target}; refusing to merge")
+        # A hard link creates the new name exclusively and preserves exact bytes
+        # and permissions. The original name remains until all metadata is ready.
+        os.link(source, target)
+        try:
+            shutil.copytree(original, destination, ignore=shutil.ignore_patterns("operation.lock"))
+            store_problem(target, problem)
+            last = destination / "last.json"
+            if last.exists():
+                report = read_json(last); report["source"] = str(target)
+                write_json(last, report)
+            source.unlink()
+        except BaseException:
+            target.unlink(missing_ok=True)
+            if destination.exists():
+                shutil.rmtree(destination)
+            raise
+        # Original metadata stays as a recovery copy; its now-missing source is
+        # ignored by URL matching. Historical snapshots remain byte-identical.
+        return target
 
 
 def open_editor(cfg: Config, *paths: Path) -> bool:
@@ -36,12 +90,7 @@ def import_problem(cfg: Config, value, *, open_file: bool = True) -> Path:
     with lock(cfg.state / "import.lock"):
         source = find_existing(folder, problem["url"])
         if source is None:
-            name = (problem["contestId"] + problem["problemIndex"]) if problem["contestId"] else safe_name(problem["name"]) + "-" + digest(problem["url"])[:10]
-            source = folder / (name + ".cpp")
-            if source.exists() or source.is_symlink():
-                source = folder / (name + "-" + digest(problem["url"])[:10] + ".cpp")
-            if source.exists() or source.is_symlink():
-                raise CpxError(f"Unassociated solution already exists: {source}; refusing to overwrite")
+            source = title_path(folder, problem)
             template = cfg.template.read_bytes()
             # Exclusive creation even if an external editor races the existence check.
             with source.open("xb") as f:

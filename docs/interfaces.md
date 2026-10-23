@@ -14,6 +14,7 @@ checked in the running editor as part of GUI verification.
 | `languages.C++.tab_size/hard_tabs/format_on_save/semantic_tokens/show_edit_predictions` | [C++](https://zed.dev/docs/languages/cpp), [semantic tokens](https://zed.dev/docs/semantic-tokens), version defaults (`combined` semantic mode) |
 | `lsp.clangd.binary.path/arguments` | [C++ binary and arguments](https://zed.dev/docs/languages/cpp#binary); exact compiler allowlist supplied to clangd's query-driver option |
 | Tasks: `command`, `args`, `env`, `save`, terminal reuse/concurrency/reveal/hide, shell, summary/command visibility | [Tasks](https://zed.dev/docs/tasks); `save: all` for judging and `current` for other tasks |
+| `theme_overrides.Catppuccin Mocha.syntax`, `global_lsp_settings.semantic_token_rules`, C++ `semantic_tokens: combined` | [Themes](https://zed.dev/docs/themes), [semantic tokens](https://zed.dev/docs/semantic-tokens), and installed defaults; [clangd token kinds/modifiers](https://clangd.llvm.org/features.html#semantic-highlighting), additionally verified with a live LSP token request |
 | `task::Spawn` with `task_name` and C++ editor context | [Keybindings](https://zed.dev/docs/key-bindings), [task binding example](https://zed.dev/docs/tasks#custom-keybindings-for-tasks) |
 | Opening source paths | Installed `zed --help`; absolute paths passed as separate arguments after `--` |
 | Theme | [Official Catppuccin Zed repository](https://github.com/catppuccin/zed), MIT attribution bundled; theme JSON in Zed's supported `themes/` directory |
@@ -36,8 +37,9 @@ to avoid the existing Sublime listener on 12345 and CPH's default 27121.
 CPX preserves relevant normalized metadata (platform, contest/index, title, URL,
 limits, interactive/checker policy, and samples). Companion batch/language hints
 are transport hints, not executable instructions. AtCoder/CSES/other HTTP(S)
-sources work through a generic safe filename/URL-hash adapter; Codeforces has
-specific identifiers. Non-stdin/stdout and interactive execution are unsupported.
+sources and Codeforces use readable problem-title filenames, with a URL-hash
+suffix only for collisions. Codeforces contest/index identifiers remain in
+metadata. Non-stdin/stdout and interactive execution are unsupported.
 
 ACA settings and packaged source were inspected locally to confirm its template,
 compiler command, port, expected-answer arrays, and sample file paths. CPH's

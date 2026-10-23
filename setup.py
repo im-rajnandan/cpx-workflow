@@ -67,7 +67,7 @@ def merge(old: dict, new: dict) -> dict:
 
 
 def settings(compiler: str, clangd: str) -> dict:
-    return {
+    override = {
         "disable_ai": True, "vim_mode": False, "show_edit_predictions": False,
         "theme": "Catppuccin Mocha", "buffer_font_family": "JetBrainsMono Nerd Font Mono",
         "buffer_font_size": 14, "buffer_font_features": {"liga": False, "calt": False},
@@ -82,6 +82,7 @@ def settings(compiler: str, clangd: str) -> dict:
                                   "semantic_tokens": "combined", "show_edit_predictions": False}},
         "lsp": {"clangd": {"binary": {"path": clangd, "arguments": [f"--query-driver={compiler}", "--background-index=false"]}}},
     }
+    return merge(override, json.loads((Path(__file__).parent / "configuration/cpp-highlighting.json").read_text()))
 
 
 def integration(repo: Path, python: str):
