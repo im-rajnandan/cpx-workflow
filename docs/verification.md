@@ -1,5 +1,17 @@
 # Verification record
 
+## Crash-alert follow-up
+
+The initial full-suite runs intentionally aborted both a Python child and a C++
+test program. The corresponding macOS reports were inspected: all five Python
+reports and five `cpx-*` reports from this session show `SIGABRT`, with stack
+frames matching those deliberate tests. They were not receiver crashes. The
+receiver remained alive on loopback port 27122.
+
+Routine tests now exercise SIGTERM and nonzero exits. Actual SIGABRT tests require
+`CPX_TEST_CRASHES=1`, with an explicit warning in the README. No system crash-report
+preferences were changed. Reopening these disposable test programs is unnecessary.
+
 Development and verification were performed on the user's Apple Silicon Mac,
 23 October 2026, with Homebrew GCC 15.2.0_1, Python 3.14.5, system clangd 21,
 and Zed 1.25.2. System Python 3.9.6 is also available.

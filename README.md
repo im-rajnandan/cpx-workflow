@@ -197,6 +197,19 @@ python3 -m unittest discover -s tests -v
 ```
 
 The suite needs GCC 15, permission to bind localhost, and normal process inspection.
+Routine tests use ordinary process termination and nonzero exits for RE coverage.
+Actual abort/crash tests are opt-in because macOS displays “Python quit
+unexpectedly” and similar dialogs for them:
+
+```sh
+CPX_TEST_CRASHES=1 python3 -m unittest discover -s tests -v
+```
+
+Only enable this when deliberately testing crash handling. Dismiss those expected
+test alerts with Ignore/OK; reopening the disposable test programs is unnecessary.
+The tool does not disable or change macOS crash reporting. A real solution crash
+during normal judging may still produce an OS alert alongside cpx's RE verdict.
+
 See [verification](docs/verification.md) for actual results and GUI verification,
 [architecture](docs/architecture.md) for decisions and Eitri evaluation, and
 [interface sources](docs/interfaces.md) for documented Zed keys and protocols.

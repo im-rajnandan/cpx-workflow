@@ -237,7 +237,10 @@ class ProcessTests(unittest.TestCase):
 
     def test_nonzero_exit_and_signal(self):
         self.assertEqual(self.py("raise SystemExit(7)").verdict, "RE")
-        self.assertEqual(self.py("import os,signal;os.kill(os.getpid(),signal.SIGABRT)").verdict, "RE")
+        # SIGTERM verifies negative return-code handling without invoking the
+        # macOS crash reporter. Actual aborts are explicitly opt-in.
+        name = "SIGABRT" if os.environ.get("CPX_TEST_CRASHES") == "1" else "SIGTERM"
+        self.assertEqual(self.py(f"import os,signal;os.kill(os.getpid(),signal.{name})").verdict, "RE")
 
     def test_timeout(self):
         result = self.py("while True: pass", timeout=0.15)
@@ -391,8 +394,10 @@ class GccIntegrationTests(Workspace):
     def test_cpp_verdicts(self):
         src = self.imported()
         cases = [("int main(){for(;;){}}", "TLE"),
-                 ("#include <cstdlib>\nint main(){std::abort();}", "RE"),
+                 ("int main(){return 7;}", "RE"),
                  ('#include <cstdio>\nint main(){for(;;)puts("xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx");}', "OLE")]
+        if os.environ.get("CPX_TEST_CRASHES") == "1":
+            cases.append(("#include <cstdlib>\nint main(){std::abort();}", "RE"))
         for code, verdict in cases:
             src.write_text(code)
             status, output = self.cli("test", src, "--timeout", "0.2" if verdict == "TLE" else "3")
