@@ -10,7 +10,7 @@ checked in the running editor as part of GUI verification.
 |---|---|
 | `disable_ai: true` | [AI quick start](https://zed.dev/docs/ai/quick-start#turn-ai-off); disables Agent Panel, Threads Sidebar, predictions, and Inline Assistant |
 | `vim_mode`, `show_edit_predictions`, `theme`, font family/size/features, `cursor_blink`, `colorize_brackets` | [Settings reference](https://zed.dev/docs/reference/all-settings), [installed-version defaults](https://github.com/zed-industries/zed/blob/v1.25.2/assets/settings/default.json) |
-| `project_panel.starts_open/auto_reveal_entries`, tab-bar buttons, toolbar controls, title-bar onboarding/sign-in/avatar, bottom terminal position/height/flexible/starts_open | Same version defaults and settings reference; only these targeted subkeys are merged |
+| `project_panel.starts_open/auto_reveal_entries`, tab-bar buttons, toolbar controls, title-bar onboarding/sign-in/avatar, right terminal dock/width/font/line-height/flexible/starts_open | Same version defaults and [terminal settings](https://zed.dev/docs/terminal); only these targeted subkeys are merged |
 | `languages.C++.tab_size/hard_tabs/format_on_save/semantic_tokens/show_edit_predictions` | [C++](https://zed.dev/docs/languages/cpp), [semantic tokens](https://zed.dev/docs/semantic-tokens), version defaults (`combined` semantic mode) |
 | `lsp.clangd.binary.path/arguments` | [C++ binary and arguments](https://zed.dev/docs/languages/cpp#binary); exact compiler allowlist supplied to clangd's query-driver option |
 | Tasks: `command`, `args`, `env`, `save`, terminal reuse/concurrency/reveal/hide, shell, summary/command visibility | [Tasks](https://zed.dev/docs/tasks); `save: all` for judging and `current` for other tasks |

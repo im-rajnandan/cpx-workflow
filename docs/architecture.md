@@ -49,7 +49,9 @@ tests alone. There is no automatic solution overwrite option. A crash after sour
 creation but before metadata commit can leave an unassociated file: it is kept,
 and a subsequent import uses a collision suffix or reports a conflict.
 
-Every source operation holds an advisory OS file lock. A separate shared/exclusive
+Mutating source operations hold an advisory OS file lock. The read-only case
+browser takes no long-lived judge lock, so leaving it open cannot block judging.
+A separate shared/exclusive
 lock prevents `clean` deleting builds during CLI use. Different files can compile
 independently, even with identical basenames. Binaries use a hash of the canonical
 source path and profile; compilation targets a unique temporary file and replaces
@@ -71,6 +73,17 @@ A bounded, single-worker queue opens Zed after HTTP acknowledgement so Companion
 process can import data without authentication, but no endpoint executes arbitrary
 commands, source code, or editor arguments from the payload. URLs open only when
 the user invokes `cpx open`; imports open local validated source paths.
+
+## Terminal presentation
+
+Interactive judging prints adaptive Catppuccin test cards; redirected output keeps
+the existing plain CLI format. Presentation does not change checkers, execution,
+or saved report formats. A separate, on-demand standard-library curses browser
+shows current test data and matching saved results. It blocks on keyboard input,
+caches layouts, and bounds previews rather than polling or rerunning solutions.
+Full case files can be opened in Zed. Display text escapes program control
+sequences, handles wide characters, and fits narrow terminal widths. Curses is
+imported only for the browser, keeping ordinary judging startup lightweight.
 
 ## Deliberate deferrals
 

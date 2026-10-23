@@ -76,7 +76,8 @@ def settings(compiler: str, clangd: str) -> dict:
         "tab_bar": {"show_nav_history_buttons": False, "show_tab_bar_buttons": False},
         "toolbar": {"breadcrumbs": False, "quick_actions": False, "selections_menu": False},
         "title_bar": {"show_onboarding_banner": False, "show_sign_in": False, "show_user_picture": False},
-        "terminal": {"dock": "bottom", "starts_open": False, "default_height": 240, "flexible": False},
+        "terminal": {"dock": "right", "starts_open": False, "default_width": 440, "flexible": False,
+                     "font_family": "JetBrainsMono Nerd Font Mono", "font_size": 13, "line_height": "standard"},
         "languages": {"C++": {"tab_size": 4, "hard_tabs": False, "format_on_save": "off",
                                   "semantic_tokens": "combined", "show_edit_predictions": False}},
         "lsp": {"clangd": {"binary": {"path": clangd, "arguments": [f"--query-driver={compiler}", "--background-index=false"]}}},
@@ -86,7 +87,7 @@ def settings(compiler: str, clangd: str) -> dict:
 def integration(repo: Path, python: str):
     labels = {"test": "CPX: Test samples", "run": "CPX: Run with input", "failed": "CPX: Last failure",
               "debug": "CPX: Debug samples", "add-test": "CPX: Add test", "edit-test": "CPX: Edit custom test",
-              "show": "CPX: Show result", "copy": "CPX: Copy failing input", "open": "CPX: Problem URL",
+              "show": "CPX: Browse test cases", "copy": "CPX: Copy failing input", "open": "CPX: Problem URL",
               "stress": "CPX: Stress (brute.cpp + gen.cpp)", "listen": "CPX: Start Companion"}
     tasks = []
     for action, label in labels.items():
@@ -95,7 +96,7 @@ def integration(repo: Path, python: str):
         t = {"label": label, "command": " ".join(map(shlex.quote, [python, str(repo / "bin/zed-task"), action])), "args": [],
              "save": "all" if action in {"test", "debug", "stress", "failed"} else "current",
              "use_new_terminal": False, "allow_concurrent_runs": False,
-             "reveal": "always" if action in {"run", "add-test", "listen"} else "no_focus", "hide": "never",
+             "reveal": "always" if action in {"run", "add-test", "listen", "show"} else "no_focus", "hide": "never",
              "show_summary": False, "show_command": False, "shell": {"program": "/bin/sh"}}
         if action != "listen": t["env"] = {"CPX_SOURCE": "$ZED_FILE"}
         tasks.append(t)
@@ -229,7 +230,7 @@ def main():
         installer.write(clang_config, (f"CompileFlags:\n  Compiler: {json.dumps(compiler)}\n  Add: [-std=gnu++17, -Wall, -Wextra]\n").encode())
     ignore = root / ".gitignore"
     before = ignore.read_text() if ignore.exists() else ""
-    entries = ["/executables/", "/.cpx/", "**/.cp/*/results/", "**/.cp/*/last.json", "**/.cp/*/*.lock", "**/.cp/*/stress/"]
+    entries = ["/executables/", "/.cpx/", "**/.cp/*/results/", "**/.cp/*/view/", "**/.cp/*/last.json", "**/.cp/*/*.lock", "**/.cp/*/stress/"]
     missing = [s for s in entries if s not in before.splitlines()]
     if missing:
         installer.write(ignore, (before + ("\n" if before and not before.endswith("\n") else "") + "\n# CPX generated artifacts\n" + "\n".join(missing) + "\n").encode())

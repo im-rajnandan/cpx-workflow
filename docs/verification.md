@@ -1,5 +1,29 @@
 # Verification record
 
+## Right-side test UI follow-up
+
+The terminal is now docked on the right with a 440-point initial width and the
+existing Nerd Font at size 13. Interactive judging uses Catppuccin test cards
+showing input, expected output, actual output, verdict, and time for passing and
+failing cases. Ctrl+Option+V launches a separate case browser, including before
+the first run. Its keyboard-driven curses loop blocks while idle, caches layouts,
+and bounds previews; it holds no judge lock. Full files remain available.
+
+The updated full suite passed **49 tests in 24.481 seconds**, including eight
+new presentation/browser tests. See [right-panel-tests.txt](right-panel-tests.txt).
+These cover narrow/wide Unicode layouts, control-sequence escaping, bounded large
+previews, passing-case data, pre-run browsing, edited/CRLF data validation,
+pretty AC/CE handling, keyboard events, and absence of a long-lived browser lock.
+Deliberate crash tests remained disabled.
+
+In the real Zed application, Ctrl+Option+B on the unchanged existing
+`D. Zero Quantity Maximization.cpp` produced four green AC cards in the right
+dock, with all four case inputs and outputs visible. Ctrl+Option+V opened the
+styled browser with all four case verdicts and the selected case's contents.
+Navigation/refresh/quit behavior was also exercised by the automated curses
+screen test. Manual navigation was interrupted by concurrent user activity;
+no manual navigation or return-focus verification is claimed for this follow-up.
+
 ## Crash-alert follow-up
 
 The initial full-suite runs intentionally aborted both a Python child and a C++

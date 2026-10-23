@@ -47,7 +47,7 @@
       "ctrl-alt-v": [
         "task::Spawn",
         {
-          "task_name": "CPX: Show result"
+          "task_name": "CPX: Browse test cases"
         }
       ],
       "ctrl-alt-y": [

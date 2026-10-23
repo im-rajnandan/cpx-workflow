@@ -16,6 +16,12 @@ extra = {
     "failed": ["test", source, "--last-failed"],
     "debug": ["test", source, "--profile", "debug"],
     "copy": ["show", source, "--copy-input"],
+    "show": ["browse", source],
     "stress": ["stress", source, str(Path(source).parent / "brute.cpp"), str(Path(source).parent / "gen.cpp")],
 }.get(command, [command, source])
-raise SystemExit(main(extra))
+exit_code = main(extra)
+if command == "show" and exit_code == 0:
+    from cpx.config import Config
+    from cpx.importer import open_editor
+    open_editor(Config(), Path(source))
+raise SystemExit(exit_code)

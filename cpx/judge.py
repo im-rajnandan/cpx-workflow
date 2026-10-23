@@ -8,6 +8,7 @@ from .common import CpxError, atomic_write, display, read_json, positive, write_
 from .config import Config
 from .process import execute
 from .storage import data_dir, load_problem, load_tests
+from .presentation import Cards, interactive_output
 
 
 def test_source(cfg: Config, source: Path, *, profile: str = "release", case: int | None = None,
@@ -45,9 +46,23 @@ def test_source(cfg: Config, source: Path, *, profile: str = "release", case: in
     compare(b"", b"", policy, abs_tol=a, rel_tol=r)  # Validate before compilation.
     seconds = timeout if timeout is not None else problem.get("timeLimit", cfg.timeout * 1000) / 1000
     positive(seconds, "timeout")
-    print(display(problem.get("name", source.stem)))
-    executable, elapsed = compile_source(cfg, source, profile)
-    print(f"Compilation: OK ({elapsed:.2f}s)\n")
+    view = Cards() if interactive_output() else None
+    diagnostics = []
+    if view:
+        view.start(problem.get("name", source.stem), len(tests), profile)
+    else:
+        print(display(problem.get("name", source.stem)))
+    try:
+        executable, elapsed = compile_source(cfg, source, profile, diagnostics=diagnostics.append if view else None)
+    except CpxError as exc:
+        if view:
+            view.error(str(exc))
+            return 2
+        raise
+    if view:
+        view.compilation(elapsed, diagnostics)
+    else:
+        print(f"Compilation: OK ({elapsed:.2f}s)\n")
     reports = []
     for test in tests:
         result = execute([str(executable)], test["input"].encode(), timeout=seconds, limit=cfg.output_limit)
@@ -69,14 +84,21 @@ def test_source(cfg: Config, source: Path, *, profile: str = "release", case: in
             atomic_write(prefix.with_suffix("." + suffix), content)
         reports.append({"id": test["id"], "verdict": verdict, "seconds": result.duration, "reason": reason,
                         "returncode": result.returncode})
-        print(f"{test['id']:<15} {verdict:<4} {result.duration * 1000:.1f} ms")
-        if result.stderr and verdict == "AC":
+        if view:
+            view.test(test, reports[-1], result.stdout.decode(errors="replace"), result.stderr.decode(errors="replace"))
+        else:
+            print(f"{test['id']:<15} {verdict:<4} {result.duration * 1000:.1f} ms")
+        if not view and result.stderr and verdict == "AC":
             print("stderr: " + display(result.stderr.decode(errors="replace")))
     write_json(directory / "last.json", {"source": str(source), "checker": policy, "tests": reports})
     passed = sum(t["verdict"] == "AC" for t in reports)
-    print(f"\n{passed}/{len(reports)} samples passed")
+    if view:
+        view.finish(passed, len(reports))
+    else:
+        print(f"\n{passed}/{len(reports)} samples passed")
     if passed != len(reports):
-        show_result(source, next(t["id"] for t in reports if t["verdict"] != "AC"))
+        if not view:
+            show_result(source, next(t["id"] for t in reports if t["verdict"] != "AC"))
         return 1
     return 0
 

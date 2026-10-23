@@ -22,7 +22,7 @@ def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="cpx", description="Compile, import, and test competitive programming solutions")
     p.add_argument("--config", type=Path)
     sub = p.add_subparsers(dest="command", required=True)
-    for name in ("test", "run", "build", "add-test", "edit-test", "show", "open"):
+    for name in ("test", "run", "build", "add-test", "edit-test", "show", "browse", "open"):
         s = sub.add_parser(name)
         s.add_argument("source", type=Path)
         if name in {"test", "run", "build"}:
@@ -148,6 +148,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"Removed {count} cpx binaries; tests and solutions retained")
             return 0
         source = cfg.source(args.source)
+        if cmd == "browse":
+            from .browser import browse
+            # A browser must never hold the judging lock while the user edits/reruns.
+            browse(cfg, source)
+            return 0
         if cmd == "stress":
             from .stress import stress
             for key in ("timeout", "reference_timeout", "generator_timeout"):

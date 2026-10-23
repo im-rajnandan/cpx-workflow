@@ -4,8 +4,10 @@ Start **CPX: Start Companion** from Zed's task picker once per session. In
 Competitive Companion's extension options, add **27122** to **Custom ports**.
 Open a problem and click Companion: its solution opens in Zed with your exact
 Sublime template and samples attached. Write code, then press **Ctrl+Option+B**.
-The current buffers are saved, GCC 15 compiles, and the bottom terminal shows
-sample verdicts. Press **Cmd+J** to hide/show the bottom dock.
+The current buffers are saved, GCC 15 compiles, and the **right-side terminal**
+shows colored test cards with input, expected output, actual output, and timing.
+Press **Ctrl+Option+V** to browse individual cases, including before the first run.
+Press **Ctrl+`** to show/focus the terminal or return to the editor.
 
 The listener stays in its task tab; Ctrl+C in that tab stops it. Start it again
 when needed. There is no login item, scheduler, cloud service, or package install.
@@ -61,11 +63,11 @@ Bindings apply only to C++ editors (`cpp`, `cc`, `cxx`).
 | Ctrl+Option+D | Judge with the debug profile |
 | Ctrl+Option+A | Add a custom input and expected output in the task terminal |
 | Ctrl+Option+E | Open the most recent custom input/output pair in Zed |
-| Ctrl+Option+V | Show the first failure, or first result if all passed |
+| Ctrl+Option+V | Browse test cases; starts at the first saved failure |
 | Ctrl+Option+Y | Copy that result's input to the macOS clipboard |
 | Ctrl+Option+O | Open the problem URL |
 | Ctrl+Option+S | Stress with sibling `brute.cpp` and `gen.cpp` |
-| Cmd+J | Toggle Zed's bottom dock (standard Zed binding) |
+| Ctrl+` | Show/focus the right terminal, or return to the editor |
 
 `Ctrl+Option+B` overrides Zed's default previous-subword navigation only in C++.
 Other language keymaps and user configuration remain available. Task output
@@ -73,6 +75,17 @@ uses reusable terminals and stays visible after completion. Judging reveals
 the terminal without stealing editor focus. Adding a test focuses the terminal;
 enter input, a line containing only `.`, expected output, then another `.`.
 An empty section deliberately represents empty input/output.
+
+In the test browser, **←/→** selects cases, **↑/↓** scrolls, **1–9** jumps to a
+case, **c** copies its input, and **e** opens its full input/output files in Zed.
+**r** reloads saved results without compiling; **q** closes the browser and
+returns focus to your code. To judge updated code, close the browser and press
+**Ctrl+Option+B** again. The browser shows saved results; changed test data is
+marked as not run until judged again. Drag the dock divider to adjust its width.
+
+Cards use Catppuccin colors and adapt to the available width. The browser blocks
+while idle and redraws on keypress/resize, with cached, bounded previews. It adds
+no package dependencies, background watcher, or automatic compilation.
 
 ## CLI reference
 
@@ -89,6 +102,7 @@ cpx build cf/1133D.cpp
 cpx run cf/1133D.cpp --input input.txt
 cpx add-test cf/1133D.cpp --input input.txt --expected answer.txt
 cpx edit-test cf/1133D.cpp                # opens the latest custom pair
+cpx browse cf/1133D.cpp                   # interactive case browser
 cpx show cf/1133D.cpp --id sample-2       # id from the report
 cpx show cf/1133D.cpp --copy-input
 cpx open cf/1133D.cpp
@@ -100,8 +114,11 @@ cpx doctor --probe                      # actual compiler/template/sanitizer che
 `--config PATH` precedes the command. Exit status: 0 = samples/operation passed,
 1 = test/stress failure, 2 = configuration/import/build/data error (including CE),
 130 = interrupted. For full failure output, open the printed `results` directory;
-terminal previews are capped at 4000 characters. `show` prints a specific saved
-test without recompiling. Compiler diagnostics appear directly in the task.
+plain failure previews are capped at 4000 characters. Interactive cards show
+short previews; the browser allows scrolling through up to 12000 characters per
+field, and **e** opens full files. `show` prints a specific saved test without
+recompiling. Redirected judging output remains plain text. Compiler diagnostics
+appear directly in the task.
 
 ## Files and configuration
 
@@ -113,6 +130,7 @@ test without recompiling. Compiler diagnostics appear directly in the task.
       history/*.json     # immutable metadata/sample revisions
       custom/*.in, *.out  # editable custom pairs; retained on reimport
       results/*           # latest input/expected/actual/stderr, overwritten per case
+      view/*              # full case files exported by the browser's e key
       last.json           # summary and last-failure selection
       stress/*            # saved counterexamples and reproducibility details
   problems/               # other judges: safe title + URL hash

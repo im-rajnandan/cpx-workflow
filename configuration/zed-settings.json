@@ -30,10 +30,13 @@
     "show_user_picture": false
   },
   "terminal": {
-    "dock": "bottom",
+    "dock": "right",
     "starts_open": false,
-    "default_height": 240,
-    "flexible": false
+    "default_width": 440,
+    "flexible": false,
+    "font_family": "JetBrainsMono Nerd Font Mono",
+    "font_size": 13,
+    "line_height": "standard"
   },
   "languages": {
     "C++": {

@@ -108,13 +108,13 @@
     }
   },
   {
-    "label": "CPX: Show result",
+    "label": "CPX: Browse test cases",
     "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/nandan/Development/comp_code/cp-workflow/bin/zed-task show",
     "args": [],
     "save": "current",
     "use_new_terminal": false,
     "allow_concurrent_runs": false,
-    "reveal": "no_focus",
+    "reveal": "always",
     "hide": "never",
     "show_summary": false,
     "show_command": false,
