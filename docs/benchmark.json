@@ -1,0 +1,19 @@
+{
+  "python": "3.14.5",
+  "platform": "Apple Silicon macOS, this user session",
+  "true_runner_ms": {
+    "runs": 30,
+    "warmup_discarded": 5,
+    "median": 4.041084001073614,
+    "min": 3.721667017089203,
+    "max": 8.584459021221846
+  },
+  "cli_help_ms": {
+    "runs": 12,
+    "warmup_discarded": 2,
+    "median": 90.62562498729676,
+    "min": 89.22250001342036,
+    "max": 95.61499999836087
+  },
+  "prior_cli_help_median_ms": 116.71270801161882
+}

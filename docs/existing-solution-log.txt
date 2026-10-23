@@ -1,0 +1,14 @@
+D. Zero Quantity Maximization
+/Users/nandan/Development/comp_code/cf/D. Zero Quantity Maximization.cpp: In function 'void solve()':
+/Users/nandan/Development/comp_code/cf/D. Zero Quantity Maximization.cpp:52:10: warning: variable 'flag' set but not used [-Wunused-but-set-variable]
+   52 |     bool flag = true;
+      |          ^~~~
+
+Compilation: OK (1.70s)
+
+sample-1        AC   625.0 ms
+sample-2        AC   22.7 ms
+sample-3        AC   21.6 ms
+sample-4        AC   20.1 ms
+
+4/4 samples passed

@@ -1,0 +1,58 @@
+{
+  "disable_ai": true,
+  "vim_mode": false,
+  "show_edit_predictions": false,
+  "theme": "Catppuccin Mocha",
+  "buffer_font_family": "JetBrainsMono Nerd Font Mono",
+  "buffer_font_size": 14,
+  "buffer_font_features": {
+    "liga": false,
+    "calt": false
+  },
+  "cursor_blink": false,
+  "colorize_brackets": true,
+  "project_panel": {
+    "starts_open": false,
+    "auto_reveal_entries": false
+  },
+  "tab_bar": {
+    "show_nav_history_buttons": false,
+    "show_tab_bar_buttons": false
+  },
+  "toolbar": {
+    "breadcrumbs": false,
+    "quick_actions": false,
+    "selections_menu": false
+  },
+  "title_bar": {
+    "show_onboarding_banner": false,
+    "show_sign_in": false,
+    "show_user_picture": false
+  },
+  "terminal": {
+    "dock": "bottom",
+    "starts_open": false,
+    "default_height": 240,
+    "flexible": false
+  },
+  "languages": {
+    "C++": {
+      "tab_size": 4,
+      "hard_tabs": false,
+      "format_on_save": "off",
+      "semantic_tokens": "combined",
+      "show_edit_predictions": false
+    }
+  },
+  "lsp": {
+    "clangd": {
+      "binary": {
+        "path": "/usr/bin/clangd",
+        "arguments": [
+          "--query-driver=/opt/homebrew/bin/g++-15",
+          "--background-index=false"
+        ]
+      }
+    }
+  }
+}

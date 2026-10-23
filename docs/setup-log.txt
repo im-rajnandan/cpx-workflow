@@ -1,0 +1,7 @@
+test_install_repeatability_backups_and_safe_rollback (test_cpx.SetupTests.test_install_repeatability_backups_and_safe_rollback) ... ok
+test_jsonc_comments_trailing_commas_and_urls (test_cpx.SetupTests.test_jsonc_comments_trailing_commas_and_urls) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.210s
+
+OK

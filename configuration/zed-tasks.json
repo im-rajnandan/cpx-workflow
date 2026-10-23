@@ -1,0 +1,197 @@
+[
+  {
+    "label": "CPX: Test samples",
+    "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/nandan/Development/comp_code/cp-workflow/bin/zed-task test",
+    "args": [],
+    "save": "all",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "no_focus",
+    "hide": "never",
+    "show_summary": false,
+    "show_command": false,
+    "shell": {
+      "program": "/bin/sh"
+    },
+    "env": {
+      "CPX_SOURCE": "$ZED_FILE"
+    }
+  },
+  {
+    "label": "CPX: Run with input",
+    "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/nandan/Development/comp_code/cp-workflow/bin/zed-task run",
+    "args": [],
+    "save": "current",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always",
+    "hide": "never",
+    "show_summary": false,
+    "show_command": false,
+    "shell": {
+      "program": "/bin/sh"
+    },
+    "env": {
+      "CPX_SOURCE": "$ZED_FILE"
+    }
+  },
+  {
+    "label": "CPX: Last failure",
+    "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/nandan/Development/comp_code/cp-workflow/bin/zed-task failed",
+    "args": [],
+    "save": "all",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "no_focus",
+    "hide": "never",
+    "show_summary": false,
+    "show_command": false,
+    "shell": {
+      "program": "/bin/sh"
+    },
+    "env": {
+      "CPX_SOURCE": "$ZED_FILE"
+    }
+  },
+  {
+    "label": "CPX: Debug samples",
+    "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/nandan/Development/comp_code/cp-workflow/bin/zed-task debug",
+    "args": [],
+    "save": "all",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "no_focus",
+    "hide": "never",
+    "show_summary": false,
+    "show_command": false,
+    "shell": {
+      "program": "/bin/sh"
+    },
+    "env": {
+      "CPX_SOURCE": "$ZED_FILE"
+    }
+  },
+  {
+    "label": "CPX: Add test",
+    "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/nandan/Development/comp_code/cp-workflow/bin/zed-task add-test",
+    "args": [],
+    "save": "current",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always",
+    "hide": "never",
+    "show_summary": false,
+    "show_command": false,
+    "shell": {
+      "program": "/bin/sh"
+    },
+    "env": {
+      "CPX_SOURCE": "$ZED_FILE"
+    }
+  },
+  {
+    "label": "CPX: Edit custom test",
+    "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/nandan/Development/comp_code/cp-workflow/bin/zed-task edit-test",
+    "args": [],
+    "save": "current",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "no_focus",
+    "hide": "never",
+    "show_summary": false,
+    "show_command": false,
+    "shell": {
+      "program": "/bin/sh"
+    },
+    "env": {
+      "CPX_SOURCE": "$ZED_FILE"
+    }
+  },
+  {
+    "label": "CPX: Show result",
+    "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/nandan/Development/comp_code/cp-workflow/bin/zed-task show",
+    "args": [],
+    "save": "current",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "no_focus",
+    "hide": "never",
+    "show_summary": false,
+    "show_command": false,
+    "shell": {
+      "program": "/bin/sh"
+    },
+    "env": {
+      "CPX_SOURCE": "$ZED_FILE"
+    }
+  },
+  {
+    "label": "CPX: Copy failing input",
+    "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/nandan/Development/comp_code/cp-workflow/bin/zed-task copy",
+    "args": [],
+    "save": "current",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "no_focus",
+    "hide": "never",
+    "show_summary": false,
+    "show_command": false,
+    "shell": {
+      "program": "/bin/sh"
+    },
+    "env": {
+      "CPX_SOURCE": "$ZED_FILE"
+    }
+  },
+  {
+    "label": "CPX: Problem URL",
+    "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/nandan/Development/comp_code/cp-workflow/bin/zed-task open",
+    "args": [],
+    "save": "current",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "no_focus",
+    "hide": "never",
+    "show_summary": false,
+    "show_command": false,
+    "shell": {
+      "program": "/bin/sh"
+    },
+    "env": {
+      "CPX_SOURCE": "$ZED_FILE"
+    }
+  },
+  {
+    "label": "CPX: Stress (brute.cpp + gen.cpp)",
+    "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/nandan/Development/comp_code/cp-workflow/bin/zed-task stress",
+    "args": [],
+    "save": "all",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "no_focus",
+    "hide": "never",
+    "show_summary": false,
+    "show_command": false,
+    "shell": {
+      "program": "/bin/sh"
+    },
+    "env": {
+      "CPX_SOURCE": "$ZED_FILE"
+    }
+  },
+  {
+    "label": "CPX: Start Companion",
+    "command": "/opt/homebrew/opt/python@3.14/bin/python3.14 /Users/nandan/Development/comp_code/cp-workflow/bin/zed-task listen",
+    "args": [],
+    "save": "current",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always",
+    "hide": "never",
+    "show_summary": false,
+    "show_command": false,
+    "shell": {
+      "program": "/bin/sh"
+    }
+  }
+]

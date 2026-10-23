@@ -1,0 +1,19 @@
+Python: 3.14.5
+Compiler: /opt/homebrew/bin/g++-15
+Editor: /opt/homebrew/bin/zed
+Root: /Users/nandan/Development/comp_code
+Config: /Users/nandan/.config/cpx/config.json
+Template: /Users/nandan/Development/comp_code/templates/default.cpp
+GCC: found
+Zed: found
+Memory: no reliable per-test macOS enforcement/measurement; no MLE verdicts
+Time: local wall-clock time; not equivalent to remote judge CPU time
+Exact template compile/run: OK
+address: unavailable/unverified; leave disabled
+ld: library 'asan' not found
+collect2: error: ld returned 1 exit status
+
+undefined: unavailable/unverified; leave disabled
+ld: library 'ubsan' not found
+collect2: error: ld returned 1 exit status
+

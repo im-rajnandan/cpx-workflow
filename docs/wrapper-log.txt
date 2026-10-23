@@ -1,0 +1,6 @@
+test_zed_wrapper_passes_hostile_path_without_shell (test_cpx.GccIntegrationTests.test_zed_wrapper_passes_hostile_path_without_shell) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 2.515s
+
+OK

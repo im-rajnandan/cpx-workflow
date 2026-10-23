@@ -1,0 +1,84 @@
+# Verification record
+
+Development and verification were performed on the user's Apple Silicon Mac,
+23 October 2026, with Homebrew GCC 15.2.0_1, Python 3.14.5, system clangd 21,
+and Zed 1.25.2. System Python 3.9.6 is also available.
+
+The full automated suite passed **41 tests in 20.988 seconds**. The raw output is
+in [acceptance-log.txt](acceptance-log.txt). The final static Zed shell command
+and installation/rollback changes additionally passed targeted wrapper and setup
+tests. These cover directory spaces/apostrophes and source filenames containing
+literal shell substitution syntax. These are actual GCC and loopback integration
+tests, not mocked compiler execution.
+
+Covered: AC/WA/CE/RE/TLE/OLE, empty input/output, CRLF/Unicode whitespace, exact
+and float comparison, nonfinite numbers, missing/unsupported data, output floods
+on either stream, large stdin, per-test directories, child cleanup, Ctrl+C cleanup,
+concurrent locks, identical basenames, changed source, stale builds after CE,
+safe cleanup, malformed metadata and HTTP/JSON, Host/Origin rejection,
+request limits, occupied ports, path traversal/Unicode/title collisions,
+preserved source on reimport, legacy formats/custom cases, slow editor startup,
+stress mismatch/reference crash/seed retention, and safe repeatable rollback.
+
+The complete package and setup script also passed Python 3.9 syntax compilation;
+the checker suite passed under system Python 3.9.6. The full acceptance suite used
+Python 3.14.5. No Linux/Windows run is claimed.
+
+## Real application verification
+
+- Opened the existing `D. Zero Quantity Maximization.cpp` in Zed and ran
+  **Ctrl+Option+B**. GCC compiled it and **all four existing ACA tests passed**.
+  The source was not rewritten. The compiler's existing unused-variable warning
+  remains visible; source cleanup was outside this setup's scope.
+- Used the actual Arc **Competitive Companion 2.65.0** extension on Codeforces
+  problem 1133D. It sent a real request to port 27122. CPX created `1133D.cpp`,
+  attached four samples and metadata, and opened it in the real Zed application.
+- Confirmed the newly imported source is **byte-identical** to the 752-byte
+  template extracted from Sublime (SHA-256
+  `3c6dccde51b16a1ceaaba9818a86ee3709579605ad0e3d973ed40f06be562551`).
+- Tested the blank template through the shortcut: it compiled and correctly
+  produced WA with empty actual output and saved first-token differences.
+- Added a legitimate custom test with **Ctrl+Option+A** in Zed's terminal:
+  input `1\n1\n0\n`, expected `1\n`. Clicked Companion again. The same source
+  and custom test survived, and all four samples remained available.
+- Checked Catppuccin Mocha, the discovered font, non-Vim editing, compact bottom
+  terminals, task picker entries, clangd startup, and C++ syntax/semantic colors.
+  `disable_ai` is globally true; conventional C++ language support remains active.
+- Inspected settings/keymap/tasks in Zed. The initial invalid context syntax was
+  corrected using documented equality/or expressions. Final configuration loaded;
+  the diagnostics view showed only existing/template unused C++ variables, with
+  no configuration errors. A legacy AI setting was migrated by Zed; the migration
+  banner is gone. The installer also removes that deprecated legacy provider key
+  when encountered on a future run.
+- System clangd successfully checked the installed exact template with the GCC
+  query driver; no missing `bits/stdc++.h` diagnostic. The workspace was trusted
+  only after the user's explicit approval, for `comp_code` only.
+- Started **CPX: Start Companion** from Zed and confirmed the single receiver is
+  listening on **127.0.0.1:27122**, never a public interface. It remains a visible
+  foreground task; Ctrl+C stops it. Arc's existing Sublime port 12345 was preserved.
+
+Stress testing, timeout/crash/OLE cleanup, rollback, and shell-metacharacter edge
+cases were verified by automated integration tests. No manual GUI stress-run,
+interactive checker, remote submission, or rollback of the user's live settings
+is claimed. Rollback was exercised in an isolated temporary installation.
+
+`doctor --probe` compiled and ran the exact 752-byte template. GCC address and
+undefined sanitizer link probes failed with `library 'asan' not found` and
+`library 'ubsan' not found`. Neither sanitizer is enabled in the debug profile.
+Debug instead uses symbols, `LOCAL`, warnings, and libstdc++ assertions.
+
+No memory-limit enforcement or MLE claim is made. Local wall time includes startup
+and is not a remote Codeforces timing prediction. No performance figures are
+inferred from compiler version or editor marketing.
+
+## Small measured performance probes
+
+[benchmark.json](benchmark.json) records measurements from this Mac/Python 3.14.5:
+30 `/usr/bin/true` executions through the runner (first 5 discarded) had a warm
+median of **4.04 ms**, including process launch, capture, cleanup, and temporary
+directory handling. Twelve fresh CLI `--help` launches (first 2 discarded) had
+a median of **90.63 ms** after deferring HTTP/stress module imports; before that
+small change the measured median was 116.71 ms. These are local probes under
+current desktop load, not guarantees or editor startup measurements. The first
+run of a freshly compiled binary was often much slower on this Mac; real case
+times are reported without subtracting startup overhead.
