@@ -127,7 +127,7 @@ class Cards:
         self.emit("CPX  /  SAMPLE TESTS", "accent")
         for line in wrap(safe(title, 1000), self.width):
             self.emit(line)
-        self.emit(f"{count} cases · {profile} · GCC 15", "muted")
+        self.emit(f"{count} cases · {profile} · GCC 16", "muted")
         self.emit("─" * self.width, "muted")
         self.emit("Compiling…", "muted")
 

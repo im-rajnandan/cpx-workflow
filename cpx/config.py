@@ -19,7 +19,7 @@ class Config:
         if set(data) - allowed:
             raise CpxError(f"Unknown configuration keys: {sorted(set(data) - allowed)}")
         self.root = Path(data.get("root", Path.home() / "Development/comp_code")).expanduser().resolve()
-        self.compiler = str(data.get("compiler", shutil.which("g++-15") or "g++-15"))
+        self.compiler = str(data.get("compiler", shutil.which("g++-16") or "g++-16"))
         self.template = Path(data.get("template", self.root / "templates/default.cpp")).expanduser()
         self.editor = str(data.get("editor", shutil.which("zed") or "zed"))
         self.port = data.get("port", 27122)

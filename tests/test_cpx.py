@@ -43,7 +43,7 @@ class Workspace(unittest.TestCase):
         self.template.write_text(SUM)
         self.config_file = self.root / "config.json"
         write_json(self.config_file, {"root": str(self.root), "template": str(self.template),
-                   "compiler": shutil.which("g++-15") or "g++-15", "editor": "/usr/bin/true"})
+                   "compiler": shutil.which("g++-16") or "g++-16", "editor": "/usr/bin/true"})
         self.cfg = Config(self.config_file)
 
     def tearDown(self):
@@ -246,8 +246,16 @@ class SetupTests(Workspace):
         zed = config_home / "zed"; zed.mkdir(parents=True)
         original = b'// preserved in backup\n{"ui_font_size": 18, "telemetry":{"metrics":false}, "features":{"edit_prediction_provider":"copilot"},}\n'
         (zed / "settings.json").write_bytes(original)
-        command = [sys.executable, str(Path(__file__).resolve().parents[1] / "setup.py"),
-                   "--root", str(self.root / "install"), "--config-home", str(config_home), "--bin-dir", str(self.root / "bin")]
+        source_repo = self.root / "source"
+        shutil.copytree(Path(__file__).resolve().parents[1], source_repo,
+                        ignore=shutil.ignore_patterns(".git", "__pycache__", "research"))
+        exports = ("zed-settings.json", "zed-tasks.json", "zed-keymap.json")
+        for name in exports:
+            write_json(source_repo / "configuration" / name, {"from_source_install": True})
+        install_root = self.root / "install"
+        generated = install_root / "cp-workflow/configuration"
+        command = [sys.executable, str(source_repo / "setup.py"),
+                   "--root", str(install_root), "--config-home", str(config_home), "--bin-dir", str(self.root / "bin")]
         subprocess.run(command, check=True, capture_output=True)
         configured = (zed / "settings.json").read_bytes()
         self.assertEqual(json.loads(configured)["ui_font_size"], 18)
@@ -265,6 +273,8 @@ class SetupTests(Workspace):
         with redirect_stdout(io.StringIO()): rollback(manifests[0])
         self.assertEqual((zed / "settings.json").read_bytes(), original)
         self.assertFalse((self.root / "bin/cpx").exists())
+        for name in exports:
+            self.assertFalse((generated / name).exists())
 
 
 class ProcessTests(unittest.TestCase):
@@ -372,7 +382,7 @@ class HttpTests(Workspace):
                 event.set(); server.shutdown(); server.server_close(); thread.join()
 
 
-@unittest.skipUnless(shutil.which("g++-15"), "GCC 15 required")
+@unittest.skipUnless(shutil.which("g++-16"), "GCC 16 required")
 class GccIntegrationTests(Workspace):
     def test_zed_wrapper_passes_hostile_path_without_shell(self):
         src = self.imported()

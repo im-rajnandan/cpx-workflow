@@ -167,9 +167,9 @@ def main():
     if args.rollback:
         rollback(args.rollback); return
     if sys.version_info < (3, 9): raise CpxError("Python 3.9+ is required")
-    compiler, clangd, editor = shutil.which("g++-15"), shutil.which("clangd"), shutil.which("zed")
+    compiler, clangd, editor = shutil.which("g++-16"), shutil.which("clangd"), shutil.which("zed")
     if not all((compiler, clangd, editor)):
-        raise CpxError("GCC 15, clangd and Zed must be installed and on PATH")
+        raise CpxError("GCC 16, clangd and Zed must be installed and on PATH")
     root = args.root.expanduser().resolve()
     repo = root / "cp-workflow"
     if repo.exists() and repo != REPO and not (repo / ".cpx-managed").exists():
@@ -177,8 +177,12 @@ def main():
     installer = Installer(args.config_home)
     if repo != REPO:
         for folder in ("cpx", "bin", "tests", "templates", "configuration", "docs"):
+            ignored = ["__pycache__", "research"]
+            if folder == "configuration":
+                # These exports are generated for this installation and journaled below.
+                ignored.extend(["zed-settings.json", "zed-tasks.json", "zed-keymap.json"])
             shutil.copytree(REPO / folder, repo / folder, dirs_exist_ok=True,
-                            ignore=shutil.ignore_patterns("__pycache__", "research"))
+                            ignore=shutil.ignore_patterns(*ignored))
         for name in ("setup.py", "README.md", "LICENSE", ".gitignore"):
             shutil.copy2(REPO / name, repo / name)
     (repo / ".cpx-managed").touch()

@@ -4,7 +4,7 @@ Start **CPX: Start Companion** from Zed's task picker once per session. In
 Competitive Companion's extension options, add **27122** to **Custom ports**.
 Open a problem and click Companion: its solution opens in Zed with your exact
 Sublime template and samples attached. Write code, then press **Ctrl+Option+B**.
-The current buffers are saved, GCC 15 compiles, and the **right-side terminal**
+The current buffers are saved, GCC 16 compiles, and the **right-side terminal**
 shows colored test cards with input, expected output, actual output, and timing.
 Press **Ctrl+Option+V** to browse individual cases, including before the first run.
 Press **Ctrl+`** to show/focus the terminal or return to the editor.
@@ -26,7 +26,7 @@ with backups; earlier titled solutions were retained.
 
 ## Install on Apple Silicon macOS
 
-Prerequisites: Zed with its CLI on PATH, Homebrew `g++-15`, Python 3.9+, and
+Prerequisites: Zed with its CLI on PATH, Homebrew `g++-16`, Python 3.9+, and
 `clangd` (Xcode command line tools provide it). They were already present on the
 development Mac. This repository has **zero Python package dependencies**.
 
@@ -170,7 +170,7 @@ port, output cap, timeouts, profiles, checker, and float tolerances. Example:
 ```json
 {
   "root": "~/Development/comp_code",
-  "compiler": "/opt/homebrew/bin/g++-15",
+  "compiler": "/opt/homebrew/bin/g++-16",
   "template": "~/Development/comp_code/templates/default.cpp",
   "editor": "/opt/homebrew/bin/zed",
   "port": 27122,
@@ -229,7 +229,7 @@ default until a known-bad program produces a real sanitizer diagnostic.
 python3 -m unittest discover -s tests -v
 ```
 
-The suite needs GCC 15, permission to bind localhost, and normal process inspection.
+The suite needs GCC 16, permission to bind localhost, and normal process inspection.
 Routine tests use ordinary process termination and nonzero exits for RE coverage.
 Actual abort/crash tests are opt-in because macOS displays “Python quit
 unexpectedly” and similar dialogs for them:
